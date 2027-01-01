@@ -10,7 +10,7 @@
 <button class="btn" id="bPdf">PDF.js Viewer</button>
 <a class="btn" id="open" target="_blank" rel="noopener">Open in Drive</a>
 <a class="btn dl" id="dl" target="_blank" rel="noopener">Download</a></div>
-<div class="note" id="msg">Loading Drive preview. If Drive says the file is too large to preview (very large books), use the split Preview Parts in the library, or Open in Drive and download once. Private files need your college account signed in.</div>
+<div class="note" id="msg" style="display:none"></div>
 <iframe class="docframe" id="frame" allowfullscreen title="PDF preview"></iframe>
 <div id="pdfjs" style="display:none;text-align:center"></div></section></main>
 <footer><span class="jag">Bakayaro</span></footer>
@@ -23,16 +23,16 @@ document.getElementById('open').href='https://drive.google.com/file/d/'+id+'/vie
 document.getElementById('dl').href='https://drive.google.com/uc?export=download&id='+id;
 function drive(){box.style.display='none';frame.style.display='block';frame.src='https://drive.google.com/file/d/'+id+'/preview'}
 async function pdfjs(){frame.style.display='none';box.style.display='block';box.innerHTML='';
-if(!window.pdfjsLib){msg.textContent='PDF.js could not load (network/CDN blocked). Use Drive Preview or Open in Drive.';return}
+if(!window.pdfjsLib){msg.style.display='block';msg.textContent='PDF.js could not load (network/CDN blocked). Use Drive Preview or Open in Drive.';return}
 pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-msg.textContent='Trying PDF.js streaming. Private or oversized Drive files may be blocked by Google; fallback is Open in Drive.';
+msg.style.display='block';msg.textContent='Trying PDF.js streaming. Private or oversized Drive files may be blocked by Google; fallback is Open in Drive.';
 try{const pdf=await pdfjsLib.getDocument({url:'https://drive.google.com/uc?export=download&id='+id,disableRange:false,disableStream:false}).promise;
 msg.textContent=pdf.numPages+' pages';
 for(let p=1;p<=Math.min(pdf.numPages,30);p++){const page=await pdf.getPage(p),vp=page.getViewport({scale:1.4});
 const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;c.style.maxWidth='100%';box.appendChild(c);
 await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise}
 if(pdf.numPages>30)msg.textContent+=' · showing first 30 pages here, full book in Drive';
-}catch(e){msg.textContent='PDF.js could not stream this file (private/oversized/blocked by Drive). Use Drive Preview, split Preview Parts, or Open in Drive and download once.'}}
+}catch(e){msg.style.display='block';msg.textContent='PDF.js could not stream this file (private/oversized/blocked by Drive). Use Drive Preview, split Preview Parts, or Open in Drive and download once.'}}
 document.getElementById('bDrive').onclick=drive;document.getElementById('bPdf').onclick=pdfjs;
 async function htmlpage(){
  document.getElementById('kind').textContent='HTML Page';
@@ -41,17 +41,17 @@ async function htmlpage(){
  box.style.display='none';frame.style.display='block';
  frame.setAttribute('sandbox','allow-scripts allow-popups');
  frame.style.background='#fff';
- msg.textContent='Loading rendered page…';
+ msg.style.display='block';msg.textContent='Loading rendered page…';
  try{
   const r=await fetch('https://drive.google.com/uc?export=download&id='+id,{credentials:'include'});
   const txt=await r.text();
   if(!r.ok||/accounts\.google\.com|ServiceLogin|Sign in/i.test(txt.slice(0,4000))&&!/<!DOCTYPE html>[\s\S]{0,200}<title>[^<]*(Solved|Solution)/i.test(txt))throw new Error('blocked');
   if(!/<(html|head|body|div|p|table|h1)[\s>]/i.test(txt))throw new Error('not html');
   frame.srcdoc=txt;
-  msg.textContent='Rendered page. Scripts run sandboxed.';
+  msg.style.display='none';
  }catch(e){
   frame.removeAttribute('srcdoc');frame.src='about:blank';
-  msg.textContent='Rendered view blocked: this HTML file is private in Drive and Google will not hand its contents to this site. Use Download, then open the downloaded file in your browser — it will show as a proper page, not code. Solutions on the home page are PDF-only.';
+  msg.style.display='block';msg.textContent='This private HTML file cannot render here. Download it and open the file in your browser — proper page, not code.';
  }
 }
 if(/\.html?$/i.test(name))htmlpage();else drive();

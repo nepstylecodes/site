@@ -10,17 +10,21 @@
 <div class="bar"><button class="btn" id="prev">Previous</button><button class="btn primary" id="next">Next</button>
 <button class="btn" id="fs">Fullscreen</button>
 <a class="btn" id="open" target="_blank" rel="noopener">Open in Drive</a></div>
-<div class="note" id="msg">Drive streaming player. Private videos need your college account signed in. If playback is blocked, use Open in Drive.</div></section>
+<div class="note" id="msg">Playing in Drive preview. These are private college Drive videos, so sign in with your college account in this browser if Google asks. Open in Drive is the fallback.</div></section>
 <section class="panel"><h2>Playlist <span class="badge" id="pcount"></span></h2><ul class="playlist" id="list"></ul></section>
 </main><footer>Bakayaro IOE Library · Video Player</footer>
 <script src="data/bct.js"></script><script src="data/bei.js"></script><script src="data/bce.js"></script><script src="data/sagarmatha.js"></script><script src="data/codes.js"></script>
 <script>
 const q=new URLSearchParams(location.search);let cur=q.get('id')||'';
 const sec=q.get('sec')||'',subj=q.get('subj')||'';
-const vids=(window.DATA||[]).filter(e=>e[5]==='Video');
-let list=vids.filter(e=>(!sec||e[2]===sec)&&(!subj||e[4]===subj));
-if(list.length<2)list=vids;
-let idx=Math.max(0,list.findIndex(e=>e[6]===cur));
+const isVid=e=>/\.(mp4|mkv|mov|webm|avi|m4v|flv)$/i.test(e[0]);
+const vids=(window.DATA||[]).filter(isVid);
+const er=vids.filter(e=>/Engineering Drawing\/Videos\//.test(e[1]))
+ .sort((a,b)=>{const n=x=>+(x[1].match(/Section\s*(\d+)/)||[0,99])[1];return n(a)-n(b)||a[0].localeCompare(b[0],undefined,{numeric:true})});
+let list=cur?vids.filter(e=>(!sec||e[2]===sec)&&(!subj||e[4]===subj)):er;
+if(cur&&!list.some(e=>e[6]===cur))list=vids;
+if(list.length<2)list=er.length?er:vids;
+let idx=cur?Math.max(0,list.findIndex(e=>e[6]===cur)):0;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function play(i){idx=(i+list.length)%list.length;const e=list[idx];cur=e[6];
 document.getElementById('t').textContent=e[0];document.title=e[0]+' — Bakayaro';

@@ -17,7 +17,7 @@ const icon=e=>{const x=(e[0].split('.').pop()||'').toLowerCase();
 /* ---------- Solutions: subject cards, collapsed ---------- */
 async function loadSolutions(){
   try{
-    const rows=await(await fetch('data/solutions.json')).json();
+    const rows=await(await fetch('data/solutions.json?v=20270101c')).json();
     const groups={};
     rows.forEach(r=>{const k=(r.crumb.split('· ')[1]||'Solutions').trim();(groups[k]=groups[k]||[]).push(r)});
     $('sollist').innerHTML=Object.entries(groups).map(([k,rs])=>
@@ -29,11 +29,11 @@ async function loadSolutions(){
          <a class="btn" href="${r.open}" target="_blank" rel="noopener">Open</a>
          <a class="btn dl" href="${r.dl}" target="_blank" rel="noopener">Download</a></div></li>`).join('')}
        </ul></details></li>`).join('');
-  }catch(e){$('sollist').innerHTML='<li class="file">Solutions could not load. Refresh.</li>'}
+  }catch(e){$('sollist').innerHTML='<li class="file">Solutions could not load. <a href="index.html?v=20270101c">Tap to reload fresh</a>.</li>'}
 }
 
 /* ---------- Library drill-down ---------- */
-const DATA_FILES=['data/bct.js','data/bei.js','data/bce.js','data/sagarmatha.js','data/codes.js','data/other.js'];
+const DATA_FILES=['data/bct.js','data/bei.js','data/bce.js','data/sagarmatha.js','data/codes.js','data/other.js'].map(f=>f+'?v=20270101c');
 const loadScript=src=>new Promise((res,rej)=>{const t=document.createElement('script');t.src=src;t.onload=res;t.onerror=rej;document.head.appendChild(t)});
 // Site-building junk never shown to users
 const JUNK=/site assets|site files|link check|neon sensei (sem|site)|^(char \d|cursor|sora|source sans)/i;
@@ -158,4 +158,4 @@ let deb;$('q').addEventListener('input',()=>{clearTimeout(deb);deb=setTimeout(()
 loadSolutions();
 (async()=>{$('count').textContent='Loading library…';
   for(const f of DATA_FILES){try{await loadScript(f)}catch(e){}}
-  D=window.DATA||[];render()})();
+  D=window.DATA||[];if(!D.length){$('count').innerHTML='Library data could not load. <a href="index.html?v=20270101c">Tap to reload fresh</a>.';$('list').innerHTML='<li class="file">Check connection, then reload. Solutions above still work.</li>'}else render()})();

@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video Player — Bakayaro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Rubik+Glitch&family=Pirata+One&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<nav class="topnav"><a class="brand" href="index.html">Baka<em>yaro</em><small>IOE LIBRARY</small></a>
+<a href="index.html">Library</a><a class="on" href="player.html">Drive Videos</a><a href="youtube.html">YouTube Courses</a></nav>
+<main class="wrap">
+<section class="panel rv pagehead"><div class="eyebrow">Drive Videos</div><h2 id="t">Video Player</h2>
+<div class="screen"><iframe id="frame" allowfullscreen allow="autoplay; fullscreen" title="Video player"></iframe></div>
+<div class="bar"><button class="btn" id="prev">Previous</button><button class="btn primary" id="next">Next</button>
+<button class="btn" id="fs">Fullscreen</button>
+<a class="btn" id="open" target="_blank" rel="noopener">Open in Drive</a></div>
+<div class="note" id="msg">Drive streaming player. Private videos need your college account signed in. If playback is blocked, use Open in Drive.</div></section>
+<section class="panel"><h2>Playlist <span class="badge" id="pcount"></span></h2><ul class="playlist" id="list"></ul></section>
+</main><footer>Bakayaro IOE Library · Video Player</footer>
+<script src="data/bct.js"></script><script src="data/bei.js"></script><script src="data/bce.js"></script><script src="data/sagarmatha.js"></script><script src="data/codes.js"></script>
+<script>
+const q=new URLSearchParams(location.search);let cur=q.get('id')||'';
+const sec=q.get('sec')||'',subj=q.get('subj')||'';
+const vids=(window.DATA||[]).filter(e=>e[5]==='Video');
+let list=vids.filter(e=>(!sec||e[2]===sec)&&(!subj||e[4]===subj));
+if(list.length<2)list=vids;
+let idx=Math.max(0,list.findIndex(e=>e[6]===cur));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function play(i){idx=(i+list.length)%list.length;const e=list[idx];cur=e[6];
+document.getElementById('t').textContent=e[0];document.title=e[0]+' — Bakayaro';
+document.getElementById('frame').src='https://drive.google.com/file/d/'+e[6]+'/preview';
+document.getElementById('open').href='https://drive.google.com/file/d/'+e[6]+'/view';
+document.querySelectorAll('.playlist li').forEach((el,j)=>el.classList.toggle('on',j===idx));
+history.replaceState(null,'','player.html?id='+e[6]+'&sec='+encodeURIComponent(sec)+'&subj='+encodeURIComponent(subj))}
+document.getElementById('pcount').textContent=list.length+' videos';
+document.getElementById('list').innerHTML=list.map((e,i)=>`<li data-i="${i}">${esc(e[0])}<small>${esc(e[1])}</small></li>`).join('');
+document.querySelectorAll('.playlist li').forEach(el=>el.onclick=()=>play(+el.dataset.i));
+document.getElementById('prev').onclick=()=>play(idx-1);
+document.getElementById('next').onclick=()=>play(idx+1);
+document.getElementById('fs').onclick=()=>{const f=document.getElementById('frame');if(f.requestFullscreen)f.requestFullscreen()};
+if(list.length)play(idx);else document.getElementById('msg').textContent='No videos found in data.';
+</script><script src="effects.js"></script></body></html>

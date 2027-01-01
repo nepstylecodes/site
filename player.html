@@ -30,11 +30,15 @@ function play(i){idx=(i+list.length)%list.length;const e=list[idx];cur=e[6];
 document.getElementById('t').textContent=e[0];document.title=e[0]+' — Bakayaro';
 document.getElementById('frame').src='https://drive.google.com/file/d/'+e[6]+'/preview';
 document.getElementById('open').href='https://drive.google.com/file/d/'+e[6]+'/view';
-document.querySelectorAll('.playlist li').forEach((el,j)=>el.classList.toggle('on',j===idx));
+document.querySelectorAll('.playlist li[data-i]').forEach(el=>el.classList.toggle('on',+el.dataset.i===idx));
 history.replaceState(null,'','player.html?id='+e[6]+'&sec='+encodeURIComponent(sec)+'&subj='+encodeURIComponent(subj))}
 document.getElementById('pcount').textContent=list.length+' videos';
-document.getElementById('list').innerHTML=list.map((e,i)=>`<li data-i="${i}">${esc(e[0])}<small>${esc(e[1])}</small></li>`).join('');
-document.querySelectorAll('.playlist li').forEach(el=>el.onclick=()=>play(+el.dataset.i));
+const clean=n=>n.replace(/\.[A-Za-z0-9]{2,5}$/,'').replace(/[_-]+/g,' ').trim();
+const crumb=e=>{const sec=(e[1].match(/Section\s*\d+/)||[])[0];return [e[2],e[3]?'Semester '+e[3]:'',e[4],sec].filter(Boolean).join(' · ')};
+let lastGroup='';
+document.getElementById('list').innerHTML=list.map((e,i)=>{const g=crumb(e);const head=g!==lastGroup?`<li class="grouphead">${esc(g)}</li>`:'';lastGroup=g;
+return head+`<li data-i="${i}"><span class="fic">VID</span><span class="pmain">${esc(clean(e[0]))}<small>${esc(g)}</small></span></li>`}).join('');
+document.querySelectorAll('.playlist li[data-i]').forEach(el=>el.onclick=()=>play(+el.dataset.i));
 document.getElementById('prev').onclick=()=>play(idx-1);
 document.getElementById('next').onclick=()=>play(idx+1);
 document.getElementById('fs').onclick=()=>{const f=document.getElementById('frame');if(f.requestFullscreen)f.requestFullscreen()};

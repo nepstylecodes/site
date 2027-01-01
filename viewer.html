@@ -5,7 +5,7 @@
 <nav class="topnav"><a class="brand" href="index.html">Baka<em>yaro</em><small>IOE LIBRARY</small></a>
 <a href="index.html">Library</a><a href="player.html">Drive Videos</a><a href="youtube.html">YouTube Courses</a></nav>
 <main class="wrap">
-<section class="panel rv pagehead"><div class="eyebrow">PDF Viewer</div><h2 id="t">PDF</h2>
+<section class="panel rv pagehead"><div class="eyebrow" id="kind">PDF Viewer</div><h2 id="t">PDF</h2>
 <div class="bar"><button class="btn primary" id="bDrive">Drive Preview</button>
 <button class="btn" id="bPdf">PDF.js Viewer</button>
 <a class="btn" id="open" target="_blank" rel="noopener">Open in Drive</a>
@@ -33,5 +33,26 @@ const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;c.s
 await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise}
 if(pdf.numPages>30)msg.textContent+=' · showing first 30 pages here, full book in Drive';
 }catch(e){msg.textContent='PDF.js could not stream this file (private/oversized/blocked by Drive). Use Drive Preview, split Preview Parts, or Open in Drive and download once.'}}
-document.getElementById('bDrive').onclick=drive;document.getElementById('bPdf').onclick=pdfjs;drive();
+document.getElementById('bDrive').onclick=drive;document.getElementById('bPdf').onclick=pdfjs;
+async function htmlpage(){
+ document.getElementById('kind').textContent='HTML Page';
+ document.getElementById('bDrive').style.display='none';
+ document.getElementById('bPdf').style.display='none';
+ box.style.display='none';frame.style.display='block';
+ frame.setAttribute('sandbox','allow-scripts allow-popups');
+ frame.style.background='#fff';
+ msg.textContent='Loading rendered page…';
+ try{
+  const r=await fetch('https://drive.google.com/uc?export=download&id='+id,{credentials:'include'});
+  const txt=await r.text();
+  if(!r.ok||/accounts\.google\.com|ServiceLogin|Sign in/i.test(txt.slice(0,4000))&&!/<!DOCTYPE html>[\s\S]{0,200}<title>[^<]*(Solved|Solution)/i.test(txt))throw new Error('blocked');
+  if(!/<(html|head|body|div|p|table|h1)[\s>]/i.test(txt))throw new Error('not html');
+  frame.srcdoc=txt;
+  msg.textContent='Rendered page. Scripts run sandboxed.';
+ }catch(e){
+  frame.removeAttribute('srcdoc');frame.src='about:blank';
+  msg.textContent='Rendered view blocked: this HTML file is private in Drive and Google will not hand its contents to this site. Use Download, then open the downloaded file in your browser — it will show as a proper page, not code. Solutions on the home page are PDF-only.';
+ }
+}
+if(/\.html?$/i.test(name))htmlpage();else drive();
 </script><script src="effects.js"></script></body></html>

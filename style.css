@@ -137,3 +137,5 @@ footer .jag{font-family:var(--pirata);font-size:26px;color:var(--moon)}
 .solgroup summary{display:flex;justify-content:space-between;padding:16px 10px;cursor:pointer;font-family:var(--pirata);font-size:26px;color:var(--ivory)}
 .solgroup summary span{font-family:var(--mono);font-size:12px;color:var(--gold)}
 .solgroup .files{padding-left:8px}
+
+html,body{overflow-x:hidden}.topnav{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}.topnav>*{flex:0 0 auto}@media(max-width:640px){.topnav{padding:10px 14px}.brand{font-size:28px;margin-right:8px}.docframe{min-height:70vh}.controls input[type=search]{min-width:0;width:100%}.bar input{min-width:0!important;width:100%}}

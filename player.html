@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>(function(){try{var t=localStorage.getItem('bakayaro-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='dark'}})();</script>
 <title>Drive Videos — Bakayaro</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Rubik+Glitch&family=Pirata+One&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20270101d">
+<link rel="stylesheet" href="style.css?v=20270101e">
 <style>
 .signin{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:14px 0 2px;padding:14px 16px;border:1px solid var(--crimson-d);border-radius:14px;background:rgba(255,255,255,.04)}
 .signin p{margin:0;flex:1;min-width:240px;color:var(--dim);font-size:14.5px}
@@ -37,7 +37,7 @@
 <section class="panel"><h2 id="plisttitle">Playlist</h2><ul class="playlist" id="list"></ul>
 <div class="pager"><button class="btn" id="pprev">Prev page</button><span id="pinfo"></span><button class="btn" id="pnext">Next page</button></div></section>
 </main><footer><span class="jag">Bakayaro</span></footer>
-<script src="data/bct.js?v=20270101d"></script><script src="data/bei.js?v=20270101d"></script><script src="data/bce.js?v=20270101d"></script><script src="data/sagarmatha.js?v=20270101d"></script><script src="data/codes.js?v=20270101d"></script>
+<script src="data/bct.js?v=20270101e"></script><script src="data/bei.js?v=20270101e"></script><script src="data/bce.js?v=20270101e"></script><script src="data/sagarmatha.js?v=20270101e"></script><script src="data/codes.js?v=20270101e"></script>
 <script>
 const q=new URLSearchParams(location.search);let cur=q.get('id')||'';
 const PAGE=30;
@@ -110,4 +110,4 @@ $('vsearch').addEventListener('input',ev=>{
 renderGroups();
 if(list.length)play(idx);
 else{const m=$('msg');m.style.display='block';m.textContent='No videos found.';renderList()}
-</script><script src="effects.js?v=20270101d"></script><script src="theme.js?v=20270101d" defer></script></body></html>
+</script><script src="effects.js?v=20270101e"></script><script src="theme.js?v=20270101e" defer></script></body></html>

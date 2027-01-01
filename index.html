@@ -3,20 +3,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Rubik+Glitch&family=Pirata+One&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css"></head><body>
 <nav class="topnav"><a class="brand" href="index.html">Baka<em>yaro</em><small>IOE LIBRARY</small></a>
-<button data-s="All" class="on">All</button><button data-s="BCT">BCT</button><button data-s="BEI">BEI</button><button data-s="BCE">BCE</button><button data-s="Sagarmatha">Sagarmatha</button><button data-s="Online IOE">Online IOE</button><button data-s="Codes">Codes</button><button data-s="Videos">Videos</button>
+<button data-s="All" class="on">All</button><button data-s="BCT">BCT</button><button data-s="BEI">BEI</button><button data-s="BCE">BCE</button><button data-s="Sagarmatha">Sagarmatha</button><button data-s="Codes">Codes</button><button data-s="Videos">Videos</button>
 <a href="youtube.html">YouTube Courses</a></nav>
 <main class="wrap">
 <section class="hero rv">
 <div class="eyebrow">IOE Library · BCT · BEI · BCE</div>
 <h1>Baka<span class="blast">yaro</span><br><span class="outline">Library</span></h1>
 <p class="tag">Books, notes, old questions, codes and videos.</p>
-<nav class="quick" aria-label="Quick actions"><a class="qbtn primary" href="#solutions">Solutions</a><a class="qbtn" href="#library">Search library</a><a class="qbtn" href="#semesters">Semester folders</a><a class="qbtn" href="#library" data-quick="Videos">Videos</a><a class="qbtn" href="youtube.html">YouTube courses</a></nav></section>
+<nav class="quick" aria-label="Quick actions"><a class="qbtn primary" href="#solutions">Solutions</a><a class="qbtn" href="#library">Search library</a><a class="qbtn" href="#library">Browse folders</a><a class="qbtn" href="#library" data-quick="Videos">Videos</a><a class="qbtn" href="youtube.html">YouTube courses</a></nav></section>
 <section class="panel rv content-first" id="solutions"><h2>Generated <span class="jag">solutions</span></h2><ul class="files solfiles" id="sollist"><li class="file">Loading solutions…</li></ul></section>
 <section class="panel rv content-first" id="library"><h2 id="libtitle">Library</h2>
-<div class="controls"><input id="q" type="search" placeholder="Search file, subject, folder..." aria-label="Search">
-<select id="sem" aria-label="Semester"><option value="">All semesters</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select>
-<select id="typ" aria-label="Type"><option value="">All types</option><option>Books</option><option>Code</option><option>Document</option><option>Image</option><option>Notes</option><option>Old Questions</option><option>PDF</option><option>Video</option></select></div>
-<p class="countline" id="count"></p><ul class="files" id="list"></ul></section>
-<section class="panel rv" id="semesters"><h2>Semester <span class="jag">folders</span></h2><div class="folders" id="semgrid"></div></section>
+<div class="controls"><input id="q" type="search" placeholder="Search file or subject..." aria-label="Search library"></div>
+<nav id="crumbs" class="crumbs" aria-label="Breadcrumb"></nav>
+<p class="countline" id="count"></p><ul class="files" id="list"></ul><nav id="pager" class="pager" aria-label="Pagination"></nav></section>
+
 </main><footer><span class="jag">Bakayaro</span></footer>
 <script src="app.js" defer></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script><script src="effects.js" defer></script></body></html>

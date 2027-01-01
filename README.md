@@ -49,3 +49,8 @@ Patterns follow established open-source practice; no site was copied.
   (Apache-2.0) in `viewer.html`.
 - UI patterns: native `<details>` disclosure cards, breadcrumb and
   pagination navigation with ARIA labels, CSS grid card layout.
+- White library sections: warm-white paper panels, hairline borders and
+  quiet cards inspired by note/library/collection interfaces (Notion
+  database cards, Are.na white grid with captions, Readwise Reader clean
+  library rows) — patterns only, no assets or code copied. Dark anime
+  hero/navigation balances the white content sections for readability.

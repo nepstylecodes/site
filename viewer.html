@@ -1,58 +1,108 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>(function(){try{var t=localStorage.getItem('bakayaro-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='dark'}})();</script>
 <title>PDF Viewer — Bakayaro</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Rubik+Glitch&family=Pirata+One&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20270101e"><style>body{background:#050505;color:#f7f5f0;font-family:system-ui,sans-serif;margin:0}.rv,.hero,.panel{opacity:1!important;visibility:visible!important}a{color:#ff6b6b}</style></head><body>
+<link rel="stylesheet" href="style.css?v=20270101f"><style>body{background:#050505;color:#f7f5f0;font-family:system-ui,sans-serif;margin:0}.rv,.hero,.panel{opacity:1!important;visibility:visible!important}a{color:#ff6b6b}</style></head><body>
 <nav class="topnav"><a class="brand" href="index.html">Baka<em>yaro</em><small>IOE LIBRARY</small></a>
 <a href="index.html">Library</a><a href="player.html">Drive Videos</a><a href="youtube.html">YouTube Courses</a><button id="themeToggle" type="button" aria-label="Switch theme">Theme</button></nav>
 <main class="wrap">
 <section class="panel rv pagehead"><div class="eyebrow" id="kind">PDF Viewer</div><h2 id="t">PDF</h2>
-<div class="bar"><button class="btn primary" id="bDrive">Drive Preview</button>
-<button class="btn" id="bPdf">PDF.js Viewer</button>
+<div class="bar"><button class="btn primary" id="bDrive" aria-pressed="true">Read here (Drive Preview)</button>
+<button class="btn" id="bPdf" aria-pressed="false" style="display:none">In-page reader</button>
+<a class="btn" id="parts" target="_blank" rel="noopener" style="display:none">Preview Parts (split)</a>
 <a class="btn" id="open" target="_blank" rel="noopener">Open in Drive</a>
 <a class="btn dl" id="dl" target="_blank" rel="noopener">Download</a></div>
 <div class="note" id="msg" style="display:none"></div>
 <iframe class="docframe" id="frame" allowfullscreen title="PDF preview"></iframe>
 <div id="pdfjs" style="display:none;text-align:center"></div></section></main>
 <footer><span class="jag">Bakayaro</span></footer>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
+/* Viewer rules:
+   - Drive Preview is always the default reader.
+   - The in-page PDF.js reader is offered only for small files (<=25 MB),
+     the only ones Google lets a web page stream reliably.
+   - Big books (>100 MB) get a calm note + Preview Parts link when a split
+     exists. No scary errors: any in-page failure quietly returns to
+     Drive Preview. */
 const q=new URLSearchParams(location.search),id=q.get('id')||'',name=q.get('name')||'PDF';
-document.getElementById('t').textContent=name;document.title=name+' — Bakayaro';
+const size=parseInt(q.get('size')||'0',10)||0, MB=1024*1024;
+document.getElementById('t').textContent=name.replace(/\.pdf$/i,'');
+document.title=name.replace(/\.pdf$/i,'')+' \u2014 Bakayaro';
 const frame=document.getElementById('frame'),box=document.getElementById('pdfjs'),msg=document.getElementById('msg');
+const bDrive=document.getElementById('bDrive'),bPdf=document.getElementById('bPdf'),partsBtn=document.getElementById('parts');
 document.getElementById('open').href='https://drive.google.com/file/d/'+id+'/view';
 document.getElementById('dl').href='https://drive.google.com/uc?export=download&id='+id;
-function drive(){box.style.display='none';frame.style.display='block';frame.src='https://drive.google.com/file/d/'+id+'/preview'}
-async function pdfjs(){frame.style.display='none';box.style.display='block';box.innerHTML='';
-if(!window.pdfjsLib){msg.style.display='block';msg.textContent='PDF.js could not load (network/CDN blocked). Use Drive Preview or Open in Drive.';return}
-pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-msg.style.display='block';msg.textContent='Trying PDF.js streaming. Private or oversized Drive files may be blocked by Google; fallback is Open in Drive.';
-try{const pdf=await pdfjsLib.getDocument({url:'https://drive.google.com/uc?export=download&id='+id,disableRange:false,disableStream:false}).promise;
-msg.textContent=pdf.numPages+' pages';
-for(let p=1;p<=Math.min(pdf.numPages,30);p++){const page=await pdf.getPage(p),vp=page.getViewport({scale:1.4});
-const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;c.style.maxWidth='100%';box.appendChild(c);
-await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise}
-if(pdf.numPages>30)msg.textContent+=' · showing first 30 pages here, full book in Drive';
-}catch(e){msg.style.display='block';msg.textContent='PDF.js could not stream this file (private/oversized/blocked by Drive). Use Drive Preview, split Preview Parts, or Open in Drive and download once.'}}
-document.getElementById('bDrive').onclick=drive;document.getElementById('bPdf').onclick=pdfjs;
+/* Split Preview Parts folders for the known oversized books */
+const PARTS=[
+ [/jb\s*gupta/i,'1XEO5kG-iZpKbsBPN1XSa04HXDqGdzh1T'],
+ [/drawing book/i,'1ZoaoaKXBGNTLc26zDvFbKzqOqGmhD1vB'],
+ [/pearson.*thomas|thomas.*calculus/i,'1gGCuZj3c4IBiJ2LwLtuHC0De8vRMiNo2'],
+ [/ch\s*1.*signals|signals.*ch\s*1/i,'1uKlWbsXsgaRz-Xc6CbN2rJixAZFPFVkq'],
+ [/gaonkar|microprocessor 8085/i,'1CLuj92r61n2ZedvzzgMxFi88ZnhhUj10'],
+ [/complete note.*binay|binay/i,'1ZMyjUq5ApPuuYIiz6ZxW622Zot3BJHxC'],
+ [/probability and statistics.*tek|tekbahadur/i,'1Dths400kGLBhdfCyLDU8qmW0xLDsu6-2'],
+ [/signals and systems oppenheim solution/i,'17I__OhXeKPWcNNdSJkO79k4TC2eKHbab'],
+ [/embedded system old questions/i,'1SvoGHjoWorEOdHQRXkvosATxBBUGTh4x'],
+ [/mp insight/i,'1FXztt4FL2Rci1gQwDbAgeFyOqWoka3AL'],
+ [/engineering drawing-?i(\.pdf)?$/i,'1gRjbmaZIXYCKrBYWqLnU1nb7w9Fw9sa2']];
+const partsHit=PARTS.find(([re])=>re.test(name));
+if(partsHit){partsBtn.href='https://drive.google.com/drive/folders/'+partsHit[1];partsBtn.style.display='';}
+const big=size>100*MB, small=size>0&&size<=25*MB;
+function note(t){if(t){msg.textContent=t;msg.style.display='block'}else msg.style.display='none'}
+function setActive(which){
+  bDrive.classList.toggle('primary',which==='drive');bDrive.setAttribute('aria-pressed',which==='drive');
+  bPdf.classList.toggle('primary',which==='pdf');bPdf.setAttribute('aria-pressed',which==='pdf');}
+function drive(keepNote){
+  box.style.display='none';frame.style.display='block';setActive('drive');
+  if(!frame.src||frame.src==='about:blank')frame.src='https://drive.google.com/file/d/'+id+'/preview';
+  if(!keepNote)note(big?('Big book ('+Math.round(size/MB)+' MB). If Drive Preview refuses it, '+(partsHit?'tap Preview Parts above \u2014 the same book split into pieces that preview fine \u2014 or ':'')+'Download it once, or Open in Drive.')
+    :partsHit?'This book also has split Preview Parts above if preview is slow.':'');
+}
+let pdfjsLoading=null;
+function loadPdfjs(){
+  if(window.pdfjsLib)return Promise.resolve(true);
+  if(!pdfjsLoading)pdfjsLoading=new Promise(res=>{
+    const s=document.createElement('script');
+    s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+    s.onload=()=>res(true);s.onerror=()=>res(false);document.head.appendChild(s);});
+  return pdfjsLoading;
+}
+async function pdfjs(){
+  setActive('pdf');note('Opening in-page reader\u2026');
+  const ok=await loadPdfjs();
+  if(!ok){drive(true);note('In-page reader could not load here \u2014 showing Drive Preview instead.');return}
+  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  try{
+    const pdf=await pdfjsLib.getDocument({url:'https://drive.google.com/uc?export=download&id='+id}).promise;
+    frame.style.display='none';box.style.display='block';box.innerHTML='';
+    note(pdf.numPages+' pages'+(pdf.numPages>30?' \u00b7 first 30 here, full file in Drive Preview':''));
+    for(let p=1;p<=Math.min(pdf.numPages,30);p++){
+      const page=await pdf.getPage(p),vp=page.getViewport({scale:1.4});
+      const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;
+      c.style.maxWidth='100%';c.style.margin='0 auto 12px';c.style.display='block';box.appendChild(c);
+      await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;}
+  }catch(e){
+    drive(true);
+    note('In-page reader could not open this one \u2014 showing Drive Preview instead. Open in Drive or Download also work.');
+  }
+}
+bDrive.onclick=()=>drive();
+if(small){bPdf.style.display='';bPdf.onclick=pdfjs;}
 async function htmlpage(){
  document.getElementById('kind').textContent='HTML Page';
- document.getElementById('bDrive').style.display='none';
- document.getElementById('bPdf').style.display='none';
+ bDrive.style.display='none';bPdf.style.display='none';partsBtn.style.display='none';
  box.style.display='none';frame.style.display='block';
  frame.setAttribute('sandbox','allow-scripts allow-popups');
  frame.style.background='#fff';
- msg.style.display='block';msg.textContent='Loading rendered page…';
+ note('Loading rendered page\u2026');
  try{
-  const r=await fetch('https://drive.google.com/uc?export=download&id='+id,{credentials:'include'});
+  const r=await fetch('https://drive.google.com/uc?export=download&id='+id);
   const txt=await r.text();
-  if(!r.ok||/accounts\.google\.com|ServiceLogin|Sign in/i.test(txt.slice(0,4000))&&!/<!DOCTYPE html>[\s\S]{0,200}<title>[^<]*(Solved|Solution)/i.test(txt))throw new Error('blocked');
-  if(!/<(html|head|body|div|p|table|h1)[\s>]/i.test(txt))throw new Error('not html');
-  frame.srcdoc=txt;
-  msg.style.display='none';
+  if(!r.ok||!/<!DOCTYPE html|<html[\s>]/i.test(txt.slice(0,4000)))throw new Error('blocked');
+  frame.srcdoc=txt;note('');
  }catch(e){
   frame.removeAttribute('srcdoc');frame.src='about:blank';
-  msg.style.display='block';msg.textContent='This private HTML file cannot render here. Download it and open the file in your browser — proper page, not code.';
+  note('This page cannot render here. Tap Download, then open the downloaded file in your browser \u2014 proper page, not code.');
  }
 }
 if(/\.html?$/i.test(name))htmlpage();else drive();
-</script><script src="effects.js?v=20270101e"></script><script src="theme.js?v=20270101e" defer></script></body></html>
+</script><script src="effects.js?v=20270101f"></script><script src="theme.js?v=20270101f" defer></script></body></html>

@@ -106,7 +106,7 @@ border-radius:4px;display:block;box-shadow:0 24px 54px rgba(0,0,0,.5)}
 .pagehead h2{font-family:var(--pirata);font-weight:400;font-size:clamp(32px,5vw,54px);line-height:1.12;margin:10px 0 6px;word-break:break-word}
 footer{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:24px 22px;color:var(--faint);font-size:13.5px;border-top:1px solid var(--hair)}
 footer .jag{font-family:var(--pirata);font-size:26px;color:var(--moon)}
-.rv{opacity:0;transform:translateY(14px);transition:opacity .55s,transform .55s}.rv.in{opacity:1;transform:none}
+.rv{opacity:1;transform:none}.rv.in{opacity:1;transform:none}
 @media(max-width:640px){.hero{padding:42px 24px}.moon{width:150px;height:150px;right:18px;top:22px;opacity:.85}
 .geo,.arch{display:none}.vtext{right:12px}.wrap{padding:22px 14px 52px}.panel{padding:24px 20px}
 .folders{grid-template-columns:1fr}.file{flex-wrap:wrap}.btns{width:100%}.quick{gap:8px}.qbtn{padding:10px 14px}}
@@ -190,3 +190,7 @@ html,body{overflow-x:hidden}.topnav{overflow-x:auto;flex-wrap:nowrap;scrollbar-w
 .vgroup .gname{color:#111!important}.vgroup .gmeta{color:#c1272d!important}.vgroup .gcount{color:#78736f!important}
 .signin{background:#fff!important;border:1px solid rgba(193,39,45,.45)!important;border-radius:12px!important}
 .signin p{color:#494744!important}.signin b{color:#111!important}
+
+/* fallback safety: content never hidden waiting for JS */
+.rv,.hero,.panel{opacity:1!important;visibility:visible!important}
+.fallback a{color:#c1272d;font-weight:700}

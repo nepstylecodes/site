@@ -35,12 +35,12 @@ return `<button class="folder" data-sem="${n}"><span class="fcode">SEMESTER 0${n
 document.querySelectorAll('#semgrid .folder').forEach(t=>t.onclick=()=>{$('sem').value=t.dataset.sem;render();$('libtitle').scrollIntoView({behavior:'smooth'})});
 function render(){const q=$('q').value.toLowerCase(),sem=$('sem').value,typ=$('typ').value;
 const r=D.filter(e=>{if(sec==='Online IOE'&&!['BCT','BEI','BCE'].includes(e[2]))return false;
-if(sec==='Videos'&&e[5]!=='Video')return false;
+if(sec==='Videos'&&!/\.(mp4|mkv|mov|webm|avi|m4v|flv)$/i.test(e[0]))return false;
 if(!['All','Online IOE','Videos'].includes(sec)&&e[2]!==sec)return false;
 if(sem&&e[3]!==sem)return false;if(typ&&e[5]!==typ)return false;
 return !q||(e[0]+' '+e[1]+' '+e[4]).toLowerCase().includes(q)});
 $('count').innerHTML='<b>'+r.length.toLocaleString()+'</b> files'+(r.length>200?' · showing first 200, refine search':'');
-$('list').innerHTML=r.slice(0,200).map(e=>{const pdf=/\.pdf$/i.test(e[0]),vid=e[5]==='Video';
+$('list').innerHTML=r.slice(0,200).map(e=>{const pdf=/\.pdf$/i.test(e[0]),vid=/\.(mp4|mkv|mov|webm|avi|m4v|flv)$/i.test(e[0]);
 const main=vid?'player.html?id='+e[6]+'&sec='+encodeURIComponent(e[2])+'&subj='+encodeURIComponent(e[4])
 :pdf?'viewer.html?id='+e[6]+'&name='+encodeURIComponent(e[0])
 :'https://drive.google.com/file/d/'+e[6]+'/preview';

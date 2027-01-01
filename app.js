@@ -1,7 +1,8 @@
 const DATA_FILES=['data/bct.js','data/bei.js','data/bce.js','data/sagarmatha.js','data/codes.js','data/other.js'];
 const loadScript=src=>new Promise((res,rej)=>{const t=document.createElement('script');t.src=src;t.onload=res;t.onerror=rej;document.head.appendChild(t)});
 async function loadSolutions(){try{const rows=await(await fetch('data/solutions.json')).json();
-document.getElementById('sollist').innerHTML=rows.map(r=>`<li class="file"><span class="fic">${r.icon}</span><div class="main"><div class="name">${r.name}</div><div class="crumb">${r.crumb}</div></div><div class="btns"><a class="btn primary" href="${r.read}">Read</a><a class="btn" href="${r.open}" target="_blank" rel="noopener">Open</a><a class="btn dl" href="${r.dl}" target="_blank" rel="noopener">Download</a></div></li>`).join('');
+const groups={};rows.forEach(r=>{const k=r.crumb.split('· ')[1]||'Solutions';(groups[k]=groups[k]||[]).push(r)});
+document.getElementById('sollist').innerHTML=Object.entries(groups).map(([k,rs],gi)=>`<li class="solgroup"><details${gi===0?' open':''}><summary>${k}<span>${rs.length}</span></summary><ul class="files">`+rs.map(r=>`<li class="file"><span class="fic">${r.icon}</span><div class="main"><div class="name">${r.name}</div><div class="crumb">${r.crumb}</div></div><div class="btns"><a class="btn primary" href="${r.read}">Read</a><a class="btn" href="${r.open}" target="_blank" rel="noopener">Open</a><a class="btn dl" href="${r.dl}" target="_blank" rel="noopener">Download</a></div></li>`).join('')+'</ul></details></li>').join('');
 }catch(e){document.getElementById('sollist').innerHTML='<li class="file">Solutions could not load. Refresh.</li>'}}
 loadSolutions();
 let D=[];let sec='All';const $=id=>document.getElementById(id);

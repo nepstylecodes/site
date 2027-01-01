@@ -2,7 +2,7 @@ const DATA_FILES=['data/bct.js','data/bei.js','data/bce.js','data/sagarmatha.js'
 const loadScript=src=>new Promise((res,rej)=>{const t=document.createElement('script');t.src=src;t.onload=res;t.onerror=rej;document.head.appendChild(t)});
 async function loadSolutions(){try{const rows=await(await fetch('data/solutions.json')).json();
 const groups={};rows.forEach(r=>{const k=r.crumb.split('· ')[1]||'Solutions';(groups[k]=groups[k]||[]).push(r)});
-document.getElementById('sollist').innerHTML=Object.entries(groups).map(([k,rs],gi)=>`<li class="solgroup"><details${gi===0?' open':''}><summary>${k}<span>${rs.length}</span></summary><ul class="files">`+rs.map(r=>`<li class="file"><span class="fic">${r.icon}</span><div class="main"><div class="name">${r.name}</div><div class="crumb">${r.crumb}</div></div><div class="btns"><a class="btn primary" href="${r.read}">Read</a><a class="btn" href="${r.open}" target="_blank" rel="noopener">Open</a><a class="btn dl" href="${r.dl}" target="_blank" rel="noopener">Download</a></div></li>`).join('')+'</ul></details></li>').join('');
+document.getElementById('sollist').innerHTML=Object.entries(groups).map(([k,rs],gi)=>`<li class="solgroup"><details${gi===0?' open':''}><summary>${k}</summary><ul class="files">`+rs.map(r=>`<li class="file"><span class="fic">${r.icon}</span><div class="main"><div class="name">${r.name}</div><div class="crumb">${r.crumb}</div></div><div class="btns"><a class="btn primary" href="${r.read}">Read</a><a class="btn" href="${r.open}" target="_blank" rel="noopener">Open</a><a class="btn dl" href="${r.dl}" target="_blank" rel="noopener">Download</a></div></li>`).join('')+'</ul></details></li>').join('');
 }catch(e){document.getElementById('sollist').innerHTML='<li class="file">Solutions could not load. Refresh.</li>'}}
 loadSolutions();
 let D=[];let sec='All';const $=id=>document.getElementById(id);
@@ -24,7 +24,7 @@ return /\.(mp4|mkv|mov|webm|avi|m4v|flv)$/i.test(e[0])?'VID':x==='pdf'?'PDF':['d
 const clean=n=>n.replace(/\.[A-Za-z0-9]{2,5}$/,'').replace(/[_-]+/g,' ').trim();
 const crumb=e=>[e[2],e[3]?'Semester '+e[3]:'',e[4],e[5]].filter(Boolean).join(' · ');
 const groups={};r.slice(0,200).forEach(e=>{const k=[e[2],e[3]?'Semester '+e[3]:'',e[4]||'General'].filter(Boolean).join(' · ');(groups[k]=groups[k]||[]).push(e)});
-$('list').innerHTML=Object.entries(groups).map(([k,rows])=>`<li class="grouphead">${esc(k)}<span>${rows.length}</span></li>`+rows.map(e=>{const pdf=/\.pdf$/i.test(e[0]),html=/\.html?$/i.test(e[0]),vid=/\.(mp4|mkv|mov|webm|avi|m4v|flv)$/i.test(e[0]);
+$('list').innerHTML=Object.entries(groups).map(([k,rows])=>`<li class="grouphead">${esc(k)}</li>`+rows.map(e=>{const pdf=/\.pdf$/i.test(e[0]),html=/\.html?$/i.test(e[0]),vid=/\.(mp4|mkv|mov|webm|avi|m4v|flv)$/i.test(e[0]);
 const main=vid?'player.html?id='+e[6]+'&sec='+encodeURIComponent(e[2])+'&subj='+encodeURIComponent(e[4])
 :(pdf||html)?'viewer.html?id='+e[6]+'&name='+encodeURIComponent(e[0])
 :'https://drive.google.com/file/d/'+e[6]+'/preview';

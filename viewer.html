@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDF Viewer — Bakayaro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Anton&family=Pirata+One&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<nav class="topnav"><a class="brand" href="index.html">Baka<em>yaro</em><small>IOE LIBRARY</small></a>
+<a href="index.html">Library</a><a href="player.html">Drive Videos</a><a href="youtube.html">YouTube Courses</a></nav>
+<main class="wrap">
+<section class="panel rv pagehead"><div class="eyebrow">PDF Viewer</div><h2 id="t">PDF</h2>
+<div class="bar"><button class="btn primary" id="bDrive">Drive Preview</button>
+<button class="btn" id="bPdf">PDF.js Viewer</button>
+<a class="btn" id="open" target="_blank" rel="noopener">Open in Drive</a>
+<a class="btn dl" id="dl" target="_blank" rel="noopener">Download</a></div>
+<div class="note" id="msg">Loading Drive preview. If Drive says the file is too large to preview (very large books), use the split Preview Parts in the library, or Open in Drive and download once. Private files need your college account signed in.</div>
+<iframe class="docframe" id="frame" allowfullscreen title="PDF preview"></iframe>
+<div id="pdfjs" style="display:none;text-align:center"></div></section></main>
+<footer>Bakayaro IOE Library · PDF Viewer</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+const q=new URLSearchParams(location.search),id=q.get('id')||'',name=q.get('name')||'PDF';
+document.getElementById('t').textContent=name;document.title=name+' — Bakayaro';
+const frame=document.getElementById('frame'),box=document.getElementById('pdfjs'),msg=document.getElementById('msg');
+document.getElementById('open').href='https://drive.google.com/file/d/'+id+'/view';
+document.getElementById('dl').href='https://drive.google.com/uc?export=download&id='+id;
+function drive(){box.style.display='none';frame.style.display='block';frame.src='https://drive.google.com/file/d/'+id+'/preview'}
+async function pdfjs(){frame.style.display='none';box.style.display='block';box.innerHTML='';
+if(!window.pdfjsLib){msg.textContent='PDF.js could not load (network/CDN blocked). Use Drive Preview or Open in Drive.';return}
+pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+msg.textContent='Trying PDF.js streaming. Private or oversized Drive files may be blocked by Google; fallback is Open in Drive.';
+try{const pdf=await pdfjsLib.getDocument({url:'https://drive.google.com/uc?export=download&id='+id,disableRange:false,disableStream:false}).promise;
+msg.textContent=pdf.numPages+' pages';
+for(let p=1;p<=Math.min(pdf.numPages,30);p++){const page=await pdf.getPage(p),vp=page.getViewport({scale:1.4});
+const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;c.style.maxWidth='100%';box.appendChild(c);
+await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise}
+if(pdf.numPages>30)msg.textContent+=' · showing first 30 pages here, full book in Drive';
+}catch(e){msg.textContent='PDF.js could not stream this file (private/oversized/blocked by Drive). Use Drive Preview, split Preview Parts, or Open in Drive and download once.'}}
+document.getElementById('bDrive').onclick=drive;document.getElementById('bPdf').onclick=pdfjs;drive();
+</script><script src="effects.js"></script></body></html>

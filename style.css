@@ -139,3 +139,16 @@ footer .jag{font-family:var(--pirata);font-size:26px;color:var(--moon)}
 .solgroup .files{padding-left:8px}
 
 html,body{overflow-x:hidden}.topnav{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}.topnav>*{flex:0 0 auto}@media(max-width:640px){.topnav{padding:10px 14px}.brand{font-size:28px;margin-right:8px}.docframe{min-height:70vh}.controls input[type=search]{min-width:0;width:100%}.bar input{min-width:0!important;width:100%}}
+
+/* Drill-down navigation */
+.crumbs{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap;margin:.6rem 0;font-size:.95rem}
+.crumbbtn{background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit;padding:.2rem}
+.crumbs .here{font-weight:700}.crumbs .sep{opacity:.6}
+.cardsli{list-style:none}.pager{display:flex;gap:1rem;align-items:center;justify-content:center;margin:1rem 0}
+.pager .btn[disabled]{opacity:.4;pointer-events:none}
+.dup{font-size:.75rem;opacity:.75;border:1px solid currentColor;border-radius:999px;padding:.05rem .45rem}
+#sollist{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;list-style:none;padding:0}
+.solcard{list-style:none}.solcard details{border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:1rem;background:rgba(255,255,255,.03)}
+.solcard summary{cursor:pointer;display:flex;justify-content:space-between;gap:1rem;font-weight:700}
+.solcount{opacity:.75;font-weight:400;white-space:nowrap}
+@media(max-width:640px){#sollist{grid-template-columns:1fr}.file{flex-wrap:wrap}}

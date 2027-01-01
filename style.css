@@ -54,9 +54,6 @@ text-transform:uppercase;margin:14px 0 0;color:var(--ivory);text-shadow:3px 0 0 
 .hero h1 .outline{color:transparent;-webkit-text-stroke:1.6px rgba(243,236,228,.78);text-shadow:none}
 .hero h1 .blast{color:var(--moon)}
 .tag{font-size:17px;color:var(--dim);margin:22px 0 0;max-width:56ch}
-.stats{display:flex;flex-wrap:wrap;margin-top:32px;border-top:1px solid var(--border);max-width:680px}
-.stat{padding:14px 26px 4px 0;margin-right:26px;color:var(--faint);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
-.stat b{display:block;font-family:var(--pirata);font-weight:400;font-size:32px;color:var(--ivory);line-height:1.15;text-transform:none}
 .marquee{overflow:hidden;border-block:1px solid var(--hair);padding:10px 0;margin:18px 0 8px;white-space:nowrap}
 .marquee span{display:inline-block;font-family:var(--pirata);font-size:20px;letter-spacing:.22em;color:var(--gold-d);animation:slide 34s linear infinite}
 @keyframes slide{to{transform:translateX(-50%)}}
@@ -115,5 +112,15 @@ footer .jag{font-family:var(--pirata);font-size:26px;color:var(--moon)}
 .rv{opacity:0;transform:translateY(14px);transition:opacity .55s,transform .55s}.rv.in{opacity:1;transform:none}
 @media(max-width:640px){.hero{padding:42px 24px}.moon{width:150px;height:150px;right:18px;top:22px;opacity:.85}
 .geo,.arch{display:none}.vtext{right:12px}.wrap{padding:22px 14px 52px}.panel{padding:24px 20px}
-.folders{grid-template-columns:1fr}.file{flex-wrap:wrap}.btns{width:100%}.stat{padding-right:16px;margin-right:16px}}
+.folders{grid-template-columns:1fr}.file{flex-wrap:wrap}.btns{width:100%}.quick{gap:8px}.qbtn{padding:10px 14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto}.rv{opacity:1;transform:none}}
+
+/* Content-first entry: quick actions, visible solutions, library right below hero */
+.quick{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;max-width:760px}
+.qbtn{display:inline-block;padding:12px 20px;border:1px solid var(--border);border-radius:999px;color:var(--ivory);font-weight:700;font-size:15px;background:rgba(18,9,12,.72)}
+.qbtn:hover{border-color:var(--gold-d);color:var(--gold);text-decoration:none}
+.qbtn.primary{background:var(--crimson-d);border-color:var(--crimson)}
+.qbtn.primary:hover{background:var(--crimson);color:#fff}
+.content-first{margin-top:18px}
+.solfiles{max-height:560px;overflow-y:auto;padding-right:6px;scrollbar-width:thin}
+#library .controls{position:sticky;top:64px;z-index:5;background:rgba(18,9,12,.94);padding:10px 0}

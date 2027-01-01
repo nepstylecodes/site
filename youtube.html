@@ -7,12 +7,12 @@
 <main class="wrap">
 <section class="hero rv">
 <div class="eyebrow">YouTube Courses</div><h1>Watch.<br><span class="outline">Learn.</span></h1>
-<p class="tag">Course videos and playlists per subject, playing inside Bakayaro. Paste any YouTube video or playlist link to play it here.</p></section>
+<p class="tag">Course videos by subject.</p></section>
 <section class="panel rv"><h2 id="now">Now playing</h2>
 <div class="screen"><iframe id="frame" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" title="YouTube player"></iframe></div>
 <div class="bar"><a class="btn primary" id="watch" target="_blank" rel="noopener">Watch on YouTube</a>
 <input id="custom" placeholder="Paste YouTube video or playlist link, press Enter" style="flex:1;min-width:240px"></div>
-<div class="note" id="msg">Player uses youtube-nocookie embeds, no autoplay with sound. If a video owner disabled embedding, it cannot play here — Watch on YouTube always works.</div></section>
+<div class="note" id="msg" style="display:none"></div></section>
 <section class="panel rv"><h2>Courses</h2><div class="folders" id="grid"></div></section>
 </main><footer><span class="jag">Bakayaro</span></footer>
 <script>
@@ -32,7 +32,6 @@ function playVideo(id,t){F.src='https://www.youtube-nocookie.com/embed/'+id+'?re
 W.href='https://www.youtube.com/watch?v='+id;if(t)document.getElementById('now').textContent=t}
 function playList(list){F.src='https://www.youtube-nocookie.com/embed/videoseries?list='+list+'&rel=0&modestbranding=1&playsinline=1';
 W.href='https://www.youtube.com/playlist?list='+list}
-W.href='https://www.youtube.com/results?search_query='+encodeURIComponent(q);if(t)document.getElementById('now').textContent=t}
 document.getElementById('grid').innerHTML=COURSES.map((c,i)=>
 `<button class="folder" data-i="${i}"><span class="fcode">${esc(c.s.split('·')[0])}</span><span class="fname">${esc(c.t)}</span><span class="fcount">${esc(c.s)}</span></button>`).join('');
 document.querySelectorAll('#grid .folder').forEach(el=>el.onclick=()=>{const c=COURSES[+el.dataset.i];
@@ -41,6 +40,6 @@ window.scrollTo({top:0,behavior:'smooth'})});
 document.getElementById('custom').addEventListener('keydown',e=>{if(e.key!=='Enter')return;
 const u=e.target.value.trim(),list=u.match(/[?&]list=([\w-]+)/),vid=u.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{6,})/);
 if(list&&!vid)playList(list[1]);else if(vid)playVideo(vid[1]);
-else document.getElementById('msg').textContent='Could not read that link. Paste a normal YouTube video or playlist URL.'});
+else{const m=document.getElementById('msg');m.style.display='block';m.textContent='Could not read that link. Paste a normal YouTube video or playlist URL.'}});
 playVideo(COURSES[0].v,COURSES[0].t);
 </script><script src="effects.js"></script></body></html>

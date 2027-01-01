@@ -20,16 +20,16 @@ if(sem&&e[3]!==sem)return false;if(typ&&e[5]!==typ)return false;
 return !q||(e[0]+' '+e[1]+' '+e[4]).toLowerCase().includes(q)});
 $('count').innerHTML='<b>'+r.length.toLocaleString()+'</b> files'+(r.length>200?' · showing first 200, refine search':'');
 const icon=e=>{const x=(e[0].split('.').pop()||'').toLowerCase();
-return /\.(mp4|mkv|mov|webm|avi|m4v|flv)$/i.test(e[0])?'VID':x==='pdf'?'PDF':['doc','docx'].includes(x)?'DOC':['ppt','pptx'].includes(x)?'PPT':['xls','xlsx','csv'].includes(x)?'XLS':['jpg','jpeg','png','gif','webp'].includes(x)?'IMG':['zip','rar','7z'].includes(x)?'ZIP':e[5]==='Code'?'CODE':'FILE'};
+return /\.(mp4|mkv|mov|webm|avi|m4v|flv)$/i.test(e[0])?'VID':x==='pdf'?'PDF':['doc','docx'].includes(x)?'DOC':['ppt','pptx'].includes(x)?'PPT':['xls','xlsx','csv'].includes(x)?'XLS':['jpg','jpeg','png','gif','webp'].includes(x)?'IMG':['zip','rar','7z'].includes(x)?'ZIP':['html','htm'].includes(x)?'HTML':e[5]==='Code'?'CODE':'FILE'};
 const clean=n=>n.replace(/\.[A-Za-z0-9]{2,5}$/,'').replace(/[_-]+/g,' ').trim();
 const crumb=e=>[e[2],e[3]?'Semester '+e[3]:'',e[4],e[5]].filter(Boolean).join(' · ');
 const groups={};r.slice(0,200).forEach(e=>{const k=[e[2],e[3]?'Semester '+e[3]:'',e[4]||'General'].filter(Boolean).join(' · ');(groups[k]=groups[k]||[]).push(e)});
-$('list').innerHTML=Object.entries(groups).map(([k,rows])=>`<li class="grouphead">${esc(k)}<span>${rows.length}</span></li>`+rows.map(e=>{const pdf=/\.pdf$/i.test(e[0]),vid=/\.(mp4|mkv|mov|webm|avi|m4v|flv)$/i.test(e[0]);
+$('list').innerHTML=Object.entries(groups).map(([k,rows])=>`<li class="grouphead">${esc(k)}<span>${rows.length}</span></li>`+rows.map(e=>{const pdf=/\.pdf$/i.test(e[0]),html=/\.html?$/i.test(e[0]),vid=/\.(mp4|mkv|mov|webm|avi|m4v|flv)$/i.test(e[0]);
 const main=vid?'player.html?id='+e[6]+'&sec='+encodeURIComponent(e[2])+'&subj='+encodeURIComponent(e[4])
-:pdf?'viewer.html?id='+e[6]+'&name='+encodeURIComponent(e[0])
+:(pdf||html)?'viewer.html?id='+e[6]+'&name='+encodeURIComponent(e[0])
 :'https://drive.google.com/file/d/'+e[6]+'/preview';
 return `<li class="file"><span class="fic">${icon(e)}</span><div class="main"><div class="name">${esc(clean(e[0]))}</div><div class="crumb">${esc(crumb(e))}${e[7]?' · '+fmt(e[7]):''}</div></div>
-<div class="btns"><a class="btn primary" href="${main}"${vid||pdf?'':' target="_blank" rel="noopener"'}>${vid?'Play':pdf?'Read':'Preview'}</a>
+<div class="btns"><a class="btn primary" href="${main}"${vid||pdf||html?'':' target="_blank" rel="noopener"'}>${vid?'Play':(pdf||html)?'Read':'Preview'}</a>
 <a class="btn" href="https://drive.google.com/file/d/${e[6]}/view" target="_blank" rel="noopener">Open</a>
 <a class="btn dl" href="https://drive.google.com/uc?export=download&id=${e[6]}" target="_blank" rel="noopener">Download</a></div></li>`}).join('')).join('')
 ||'<li class="file">No files match. Clear search or filters.</li>'}

@@ -124,3 +124,12 @@ footer .jag{font-family:var(--pirata);font-size:26px;color:var(--moon)}
 .content-first{margin-top:18px}
 .solfiles{max-height:560px;overflow-y:auto;padding-right:6px;scrollbar-width:thin}
 #library .controls{position:sticky;top:64px;z-index:5;background:rgba(18,9,12,.94);padding:10px 0}
+
+/* Clean grouped rows: icon, title, breadcrumb, no path dump */
+.fic{flex:0 0 auto;width:52px;text-align:center;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--gold);border:1px solid var(--border);border-radius:3px;padding:7px 0;background:var(--surface)}
+.crumb{color:var(--faint);font-size:12.5px;margin-top:3px;letter-spacing:.02em}
+.grouphead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 10px 8px;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid var(--border);list-style:none}
+.grouphead span{color:var(--faint);letter-spacing:0}
+.playlist li[data-i]{display:flex;gap:14px;align-items:center}
+.pmain{min-width:0}
+@media(max-width:640px){.fic{width:44px}}

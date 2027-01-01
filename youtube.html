@@ -22,22 +22,21 @@ const COURSES=[
  {t:'10 First-Order Differential Equations',s:'Mathematics I',v:'NP4SQhE0hcU'},
  {t:'First Angle Projection',s:'Engineering Drawing',v:'OHVNhD76Be0'},
  {t:'Orthographic Projection 20 Marks',s:'Engineering Drawing',v:'dNvHsUF3qW4'},
- {t:'FEEE — Nodal Analysis',s:'FEEE · Perfect Computer Engineer',search:'Perfect Computer Engineer nodal analysis'},
- {t:'FEEE — Mesh Analysis',s:'FEEE · Perfect Computer Engineer',search:'Perfect Computer Engineer mesh analysis'},
- {t:'FEEE — Superposition Theorem',s:'FEEE · Perfect Computer Engineer',search:'Perfect Computer Engineer superposition theorem'},
- {t:'FEEE — Thevenin Theorem',s:'FEEE · Perfect Computer Engineer',search:'Perfect Computer Engineer Thevenin theorem'}];
+ {t:'FEEE — Nodal Analysis',s:'FEEE · Perfect Computer Engineer',v:'ABReC8BUEmk'},
+ {t:'FEEE — Mesh Analysis',s:'FEEE · Perfect Computer Engineer',v:'DcsA0XpHsOQ'},
+ {t:'FEEE — Superposition Theorem',s:'FEEE · Perfect Computer Engineer',v:'FuI7pprnsLE'},
+ {t:'FEEE — Thevenin Theorem',s:'FEEE · Perfect Computer Engineer',v:'AIpJB4eJom0'}];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const F=document.getElementById('frame'),W=document.getElementById('watch');
 function playVideo(id,t){F.src='https://www.youtube-nocookie.com/embed/'+id+'?rel=0&modestbranding=1&playsinline=1';
 W.href='https://www.youtube.com/watch?v='+id;if(t)document.getElementById('now').textContent=t}
 function playList(list){F.src='https://www.youtube-nocookie.com/embed/videoseries?list='+list+'&rel=0&modestbranding=1&playsinline=1';
 W.href='https://www.youtube.com/playlist?list='+list}
-function playSearch(q,t){F.src='https://www.youtube-nocookie.com/embed?listType=search&list='+encodeURIComponent(q)+'&rel=0';
 W.href='https://www.youtube.com/results?search_query='+encodeURIComponent(q);if(t)document.getElementById('now').textContent=t}
 document.getElementById('grid').innerHTML=COURSES.map((c,i)=>
 `<button class="folder" data-i="${i}"><span class="fcode">${esc(c.s.split('·')[0])}</span><span class="fname">${esc(c.t)}</span><span class="fcount">${esc(c.s)}</span></button>`).join('');
 document.querySelectorAll('#grid .folder').forEach(el=>el.onclick=()=>{const c=COURSES[+el.dataset.i];
-if(c.v)playVideo(c.v,c.t);else if(c.list)playList(c.list);else playSearch(c.search,c.t);
+if(c.v)playVideo(c.v,c.t);else if(c.list)playList(c.list);
 window.scrollTo({top:0,behavior:'smooth'})});
 document.getElementById('custom').addEventListener('keydown',e=>{if(e.key!=='Enter')return;
 const u=e.target.value.trim(),list=u.match(/[?&]list=([\w-]+)/),vid=u.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{6,})/);
